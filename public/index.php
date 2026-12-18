@@ -24,6 +24,8 @@ Flight::route('GET /', function () {
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 Flight::route('POST /reserver', function () {
+    $message = null;
+    $type = 'succes';
     try {
         $db = Database::connexion();
         $client = $_POST['client'];
@@ -39,8 +41,6 @@ Flight::route('POST /reserver', function () {
         $len = mb_strlen($client);
         $st = $db->query('SELECT code FROM menus')->fetchAll(PDO::FETCH_COLUMN);
 
-
-
         if ($len < 1 || $len > 40) {
             $erreur = "R1: Le nom du client doit contenir entre 1 et 40 caractères.";
         } else if (!preg_match('/^\d+$/', $couverts) || (int)$couverts < 1 || (int)$couverts > 50) {
@@ -48,20 +48,20 @@ Flight::route('POST /reserver', function () {
         } else if (!in_array($menu, $st, true)) {
             $erreur = "R1:Le menu sélectionné n'existe pas.";
         }
-      
-         if ($erreur === null) {
+
+        if ($erreur === null) {
 
             $d1 = DateTime::createFromFormat('Y-m-d', $date_debut);
             $d2 = DateTime::createFromFormat('Y-m-d', $date_fin);
 
             if (!$d1 || $d1->format('Y-m-d') !== $date_debut || !$d2 || $d2->format('Y-m-d') !== $date_fin) {
-                $erreur = "Les dates ne sont pas valides";
+                $erreur = "R2: Les dates ne sont pas valides";
             } else if ($d1 > $d2) {
-                $erreur = "La date de fin ne doit pas être avant à la date de début.";
+                $erreur = "R2: La date de fin ne doit pas être avant à la date de début.";
             } else {
                 $nbJours = $d1->diff($d2)->days + 1;
                 if ($nbJours > 5) {
-                    $erreur = "La période de réservation ne peut pas dépasser 5 jours.";
+                    $erreur = "R2: La période de réservation ne peut pas dépasser 5 jours.";
                 }
             }
         }
@@ -75,8 +75,7 @@ Flight::route('POST /reserver', function () {
             }
         }
 
-
-        if ($erreur == null) {
+        if ($erreur === null) {
             $stgetcouvert = $db->prepare("SELECT SUM(couverts) FROM reservations where statut = 'confirmee' AND date_debut <= ? AND date_fin >= ?");
             $debut = DateTimeImmutable::createFromFormat('!Y-m-d', $date_debut);
             $fin   = DateTimeImmutable::createFromFormat('!Y-m-d', $date_fin);
@@ -91,10 +90,6 @@ Flight::route('POST /reserver', function () {
                     break;
                 }
             }
-        }
-            $erreur = "Le nombre de couverts doit être un entier entre 1 et 50.";
-        } else if (!in_array($menu, $st, true)) {
-            $erreur = "Le menu sélectionné n'existe pas.";
         }
 
         if ($erreur !== null) {
