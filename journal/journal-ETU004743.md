@@ -12,11 +12,11 @@
 
 Une ligne par tâche (ou par correction importante).
 
-| Date     | Tâche                   | Hash du commit                                                       | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
-| -------- | ----------------------- | -------------------------------------------------------------------- | ------------------------------- | ---------------------------------------- |
-| 18/12/26 | céation du dépot github | 823a8a8 (HEAD -> master, origin/master) preparation du projet<br>    |                                 |                                          |
-| 18/12/26 | Remplissage de journal  | 3ece11d (HEAD -> master, origin/master) preparation des journaux<br> |                                 |                                          |
-|          |                         |                                                                      |                                 |                                          |
+| Date     | Tâche                   | Hash du commit                                                            | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
+| -------- | ----------------------- | ------------------------------------------------------------------------- | ------------------------------- | ---------------------------------------- |
+| 18/12/26 | céation du dépot github | 823a8a8 (HEAD -> master, origin/master) preparation du projet<br>         |                                 | vérifiée par Johary                      |
+| 18/12/26 | Remplissage de journal  | 3ece11d (HEAD -> master, origin/master) preparation des journaux<br>      |                                 | vérifié par johary                       |
+| 18/12/26 | vérification de R2      | 280c4ac (HEAD -> feature/elyorwork, origin/feature/elyorwork) R2 fini<br> |                                 | vérifié par johary                       |
 
 ## Difficultés rencontrées
 
