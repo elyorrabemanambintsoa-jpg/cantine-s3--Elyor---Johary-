@@ -26,6 +26,7 @@ Flight::route('GET /', function () {
 Flight::route('POST /reserver', function () {
     $message = null;
     $type = 'succes';
+    $saisie = [];
     try {
         $db = Database::connexion();
         $client = $_POST['client'];
@@ -34,6 +35,10 @@ Flight::route('POST /reserver', function () {
         $date_jour = $_POST['date_jour'];
         $couverts = $_POST['couverts'];
         $menu = $_POST['menu'];
+        $montant = 0;
+        $remboursement = 0;
+        $statut = 'confirmee';
+
         $erreur = null;
 
         $client = trim($client);
@@ -95,12 +100,40 @@ Flight::route('POST /reserver', function () {
         if ($erreur !== null) {
             $message = $erreur;
             $type = 'erreur';
+            $saisie = $_POST;
         } else {
-            // Insertion de la réservation dans la base de données
+            $stmt = $db->prepare(
+                'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation, date_annulation, remboursement)
+                 VALUES (:client, :menu, :couverts, :debut, :fin, :montant, :statut, :date_reservation, :date_annulation, :remboursement)'
+            );
+            $stmt->execute([
+                ':client'   => $client,
+                ':menu'     => $menu,
+                ':couverts' => (int)$couverts,
+                ':debut'    => $date_debut,
+                ':fin'      => $date_fin,
+                ':montant'  => $montant,
+                ':statut'   => $statut,
+                ':date_reservation' => date('Y-m-d'),
+                ':date_annulation' => null,
+                ':remboursement' => $remboursement
+            ]);
+            $message = "Réservation enregistrée.";
         }
     } catch (Throwable $e) {
         $message = "erreur : " . $e->getMessage();
         $type = 'erreur';
+        $saisie = $_POST;
     }
+
+    $pdo = Database::connexion();
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus'        => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message'      => $message,
+        'type'         => $type,
+        'saisie'       => $saisie,
+        'dateJour'     => '2026-03-02',
+    ]);
 });
 Flight::start();
