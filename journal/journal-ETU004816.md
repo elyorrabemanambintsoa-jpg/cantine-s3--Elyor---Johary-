@@ -12,11 +12,11 @@
 
 Une ligne par tâche (ou par correction importante).
 
-| Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
-|---|---|---|---|---|
-| | | | | |
-| | | | | |
-| | | | | |
+| Date       | Tâche               | Hash du commit                                          | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
+| ---------- | ------------------- | ------------------------------------------------------- | ------------------------------- | ---------------------------------------- |
+| 18/12/2026 | creation du journal | dd62d28 (origin/feature/johary) Preparation achevée<br> |                                 |                                          |
+|            |                     |                                                         |                                 |                                          |
+|            |                     |                                                         |                                 |                                          |
 
 ## Difficultés rencontrées
 
