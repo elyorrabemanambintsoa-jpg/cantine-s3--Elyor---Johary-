@@ -29,12 +29,12 @@ Flight::route('POST /reserver', function () {
     $saisie = [];
     try {
         $db = Database::connexion();
-        $client = $_POST['client'];
-        $date_debut = $_POST['date_debut'];
-        $date_fin = $_POST['date_fin'];
-        $date_jour = $_POST['date_jour'];
-        $couverts = $_POST['couverts'];
-        $menu = $_POST['menu'];
+        $client     = $_POST['client'];
+        $date_debut = trim($_POST['date_debut']);
+        $date_fin   = trim($_POST['date_fin']);
+        $date_jour  = trim($_POST['date_jour']);
+        $couverts   = $_POST['couverts'];
+        $menu       = $_POST['menu'];
         $montant = 0;
         $remboursement = 0;
         $statut = 'confirmee';
@@ -114,7 +114,7 @@ Flight::route('POST /reserver', function () {
                 ':fin'      => $date_fin,
                 ':montant'  => $montant,
                 ':statut'   => $statut,
-                ':date_reservation' => date('Y-m-d'),
+                ':date_reservation' => $date_jour,
                 ':date_annulation' => null,
                 ':remboursement' => $remboursement
             ]);
