@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Page unique de la cantine (fournie dans le projet de départ).
  *
@@ -10,8 +11,8 @@
  *   $saisie       : valeurs à remettre dans le formulaire (ou [])
  *   $dateJour     : date du jour passée en paramètre (AAAA-MM-JJ)
  */
-$e = static fn ($valeur): string => htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8');
-$ariary = static fn ($n): string => number_format((int) $n, 0, '', ' ') . ' Ar';
+$e = static fn($valeur): string => htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8');
+$ariary = static fn($n): string => number_format((int) $n, 0, '', ' ') . ' Ar';
 $message = $message ?? null;
 $type = $type ?? 'succes';
 $saisie = $saisie ?? [];
@@ -19,33 +20,127 @@ $dateJour = $dateJour ?? '2026-03-02';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cantine Tsara Sakafo</title>
     <style>
-        body { font-family: system-ui, sans-serif; max-width: 62rem; margin: 1.5rem auto; padding: 0 1rem; color: #222; }
-        h1 { color: #222E76; margin-bottom: 0.2rem; }
-        h2 { color: #222E76; border-bottom: 3px solid #76B729; padding-bottom: 0.2rem; }
-        .sous-titre { color: #555; margin-top: 0; }
-        form.reserver { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.8rem; }
-        label { display: flex; flex-direction: column; font-size: 0.9rem; gap: 0.2rem; }
-        input, select, button { font: inherit; padding: 0.4rem; }
-        button { background: #222E76; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
-        button:hover { background: #76B729; }
-        table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
-        th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; }
-        th { background: #eef0fa; }
-        td.nombre { text-align: right; white-space: nowrap; }
-        .message { padding: 0.7rem 1rem; border-radius: 4px; margin: 1rem 0; }
-        .message.succes { background: #e8f5d8; border-left: 5px solid #76B729; }
-        .message.erreur { background: #fde8e8; border-left: 5px solid #c0392b; }
-        .annulee { color: #888; background: #f6f6f6; }
-        form.annuler { display: flex; gap: 0.3rem; }
-        form.annuler input { width: 8.5rem; padding: 0.2rem; }
-        form.annuler button { padding: 0.2rem 0.6rem; }
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 62rem;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            color: #222;
+        }
+
+        h1 {
+            color: #222E76;
+            margin-bottom: 0.2rem;
+        }
+
+        h2 {
+            color: #222E76;
+            border-bottom: 3px solid #76B729;
+            padding-bottom: 0.2rem;
+        }
+
+        .sous-titre {
+            color: #555;
+            margin-top: 0;
+        }
+
+        form.reserver {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+            gap: 0.8rem;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.9rem;
+            gap: 0.2rem;
+        }
+
+        input,
+        select,
+        button {
+            font: inherit;
+            padding: 0.4rem;
+        }
+
+        button {
+            background: #222E76;
+            color: #fff;
+            border: 0;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #76B729;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 0.35rem 0.5rem;
+            text-align: left;
+        }
+
+        th {
+            background: #eef0fa;
+        }
+
+        td.nombre {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .message {
+            padding: 0.7rem 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+
+        .message.succes {
+            background: #e8f5d8;
+            border-left: 5px solid #76B729;
+        }
+
+        .message.erreur {
+            background: #fde8e8;
+            border-left: 5px solid #c0392b;
+        }
+
+        .annulee {
+            color: #888;
+            background: #f6f6f6;
+        }
+
+        form.annuler {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        form.annuler input {
+            width: 8.5rem;
+            padding: 0.2rem;
+        }
+
+        form.annuler button {
+            padding: 0.2rem 0.6rem;
+        }
     </style>
 </head>
+
 <body>
     <h1>Cantine Tsara Sakafo</h1>
     <p class="sous-titre">Réservation de repas pour groupes · Antananarivo · prix en Ariary (Ar)</p>
@@ -89,8 +184,15 @@ $dateJour = $dateJour ?? '2026-03-02';
     <table>
         <thead>
             <tr>
-                <th>N°</th><th>Client</th><th>Menu</th><th>Couverts / jour</th>
-                <th>Période</th><th>Montant</th><th>Statut</th><th>Remboursé</th><th>Annuler</th>
+                <th>N°</th>
+                <th>Client</th>
+                <th>Menu</th>
+                <th>Couverts / jour</th>
+                <th>Période</th>
+                <th>Montant</th>
+                <th>Statut</th>
+                <th>Remboursé</th>
+                <th>Annuler</th>
             </tr>
         </thead>
         <tbody>
@@ -117,4 +219,5 @@ $dateJour = $dateJour ?? '2026-03-02';
         </tbody>
     </table>
 </body>
+
 </html>
