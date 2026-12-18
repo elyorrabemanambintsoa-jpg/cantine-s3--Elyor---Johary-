@@ -11,10 +11,10 @@
 
 Une ligne par demande.
 
-| N°  | Date     | Outil  | Demande (résumé)                                                                                              | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
-| --- | -------- | ------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------ | -------------- |
-| 1   | 18/12/2 demande des fonctions qui trouve la différence de jours entre 2 dates et la fonction pour formater les  e  e  e  e  e  e  |                                                  |                    |                |
-| 2   |                                                                                                                                   |                                                  |                    |                |
+| N°  | Date                                                                                                                             | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
+| --- | -------------------------------------------------------------------------------------------------------------------------------- | ----- | ---------------- | ------------------------------------------------ | ------------------ | -------------- |
+| 1   | 18/12/2 demande des fonctions qui trouve la différence de jours entre 2 dates et la fonction pour formater les  e  e  e  e  e  e |       |                  |                                                  |                    |                |
+| 2   |                                                                                                                                  |       |                  |                                                  |                    |                |
 
 ## Bilan personnel
 
