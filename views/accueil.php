@@ -1,4 +1,4 @@
-<?php
+    <?php
 
 /**
  * Page unique de la cantine (fournie dans le projet de départ).
