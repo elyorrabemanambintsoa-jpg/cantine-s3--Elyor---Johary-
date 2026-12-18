@@ -11,10 +11,10 @@
 
 Une ligne par demande.
 
-| N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
-|---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
+| N°  | Date       | Outil  | Demande (résumé)                                                              | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit                       |
+| --- | ---------- | ------ | ----------------------------------------------------------------------------- | ------------------------------------------------ | ------------------ | ------------------------------------ |
+| 1   | 18/12/2026 | claude | fonction php pour voir et counter le nombre de mot et pour detecter les motis | reponse gardée                                   | oui                | 1e12013 (origin/feature/R1) R1 faite |
+| 2   |            |        |                                                                               |                                                  |                    |                                      |
 
 ## Bilan personnel
 
