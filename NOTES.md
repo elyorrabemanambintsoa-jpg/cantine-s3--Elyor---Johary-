@@ -2,10 +2,10 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+|            | Nom et prénom                             | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| ---------- | ----------------------------------------- | ----------------- | ---------------------------- |
+| Étudiant A | RABEMANAMBINTSOA Mamy Elyor               | ETU004743         | Sweetcoding                  |
+| Étudiant B | ANDRIANIRINA Valisoaniavo Johary Sarobidy | ETU004816         | joharyhubgit                 |
 
 Adresse du dépôt public : 
 
@@ -81,6 +81,7 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 ## Nos décisions
 
 (Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+manque de prise en main de Flight
 
 ---
 
@@ -88,9 +89,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
+1. Les contrôles du navigateur ne servent qu'au saisie.Rien ne force la requête à passer par le formulaire
 2. 
-3. 
+3. On vérifie dans un ordre fixe pour qu'une règle ne plante pas faute d'une autre et pour n'afficher qu'une seule erreur
 
 ### Niveau 2
 
