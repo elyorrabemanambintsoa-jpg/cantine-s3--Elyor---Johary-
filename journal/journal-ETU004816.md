@@ -14,9 +14,9 @@ Une ligne par tâche (ou par correction importante).
 
 | Date       | Tâche               | Hash du commit                                          | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 | ---------- | ------------------- | ------------------------------------------------------- | ------------------------------- | ---------------------------------------- |
-| 18/12/2026 | creation du journal | dd62d28 (origin/feature/johary) Preparation achevée<br> |                                 |                                          |
-|            |                     |                                                         |                                 |                                          |
-|            |                     |                                                         |                                 |                                          |
+| 18/12/2026 | creation du journal | dd62d28 (origin/feature/johary) Preparation achevée<br> |                                 | elyor a teste                            |
+| 18/12/2026 | R1 fini             | 1e12013 (origin/feature/R1) R1 faite<br>                |                                 | elyor a teste                            |
+| 18/12/2026 | R3 fini             |                                                         |                                 | elyor a teste                            |
 
 ## Difficultés rencontrées
 

@@ -39,15 +39,17 @@ Flight::route('POST /reserver', function () {
         $len = mb_strlen($client);
         $st = $db->query('SELECT code FROM menus')->fetchAll(PDO::FETCH_COLUMN);
 
+
+
         if ($len < 1 || $len > 40) {
-            $erreur = "Le nom du client doit contenir entre 1 et 40 caractères.";
+            $erreur = "R1: Le nom du client doit contenir entre 1 et 40 caractères.";
         } else if (!preg_match('/^\d+$/', $couverts) || (int)$couverts < 1 || (int)$couverts > 50) {
-            $erreur = "Le nombre de couverts doit être un entier entre 1 et 50.";
+            $erreur = "R1: Le nombre de couverts doit être un entier entre 1 et 50.";
         } else if (!in_array($menu, $st, true)) {
-            $erreur = "Le menu sélectionné n'existe pas.";
+            $erreur = "R1:Le menu sélectionné n'existe pas.";
         }
-        
-        if ($erreur === null) {
+      
+         if ($erreur === null) {
 
             $d1 = DateTime::createFromFormat('Y-m-d', $date_debut);
             $d2 = DateTime::createFromFormat('Y-m-d', $date_fin);
@@ -64,6 +66,36 @@ Flight::route('POST /reserver', function () {
             }
         }
 
+        if ($erreur === null) {
+            $jours = new DateTimeImmutable(trim($date_jour));
+            $debut = new DateTimeImmutable(trim($date_debut));
+            $ecart = (int)$jours->diff($debut)->format('%r%a');
+            if ($ecart < 2) {
+                $erreur = "R3 : le premier jour doit être au moins 2 jours après la date du jour.";
+            }
+        }
+
+
+        if ($erreur == null) {
+            $stgetcouvert = $db->prepare("SELECT SUM(couverts) FROM reservations where statut = 'confirmee' AND date_debut <= ? AND date_fin >= ?");
+            $debut = DateTimeImmutable::createFromFormat('!Y-m-d', $date_debut);
+            $fin   = DateTimeImmutable::createFromFormat('!Y-m-d', $date_fin);
+            $nbJours = $debut->diff($fin)->days + 1;
+            for ($i = 0; $i < $nbJours; $i++) {
+                $d = $debut->modify("+$i day")->format('Y-m-d');
+                $stgetcouvert->execute([$d, $d]);
+                $deja = (int)$stgetcouvert->fetchColumn();
+
+                if ($deja + (int)$couverts > 120) {
+                    $erreur = "R4 : plus assez de places le $d ($deja déjà réservés, maximum 120).";
+                    break;
+                }
+            }
+        }
+            $erreur = "Le nombre de couverts doit être un entier entre 1 et 50.";
+        } else if (!in_array($menu, $st, true)) {
+            $erreur = "Le menu sélectionné n'existe pas.";
+        }
 
         if ($erreur !== null) {
             $message = $erreur;
