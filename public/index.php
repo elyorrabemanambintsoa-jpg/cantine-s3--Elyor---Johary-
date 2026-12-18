@@ -23,5 +23,37 @@ Flight::route('GET /', function () {
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+Flight::route('POST /reserver', function () {
+    try {
+        $db = Database::connexion();
+        $client = $_POST['client'];
+        $date_debut = $_POST['date_debut'];
+        $date_fin = $_POST['date_fin'];
+        $date_jour = $_POST['date_jour'];
+        $couverts = $_POST['couverts'];
+        $menu = $_POST['menu'];
+        $erreur = null;
 
+        $client = trim($client);
+        $couverts = trim($couverts);
+        $len = mb_strlen($client);
+        $st = $db->query('SELECT code FROM menus')->fetchAll(PDO::FETCH_COLUMN);
+        if ($len < 1 || $len > 40) {
+            $erreur = "Le nom du client doit contenir entre 1 et 40 caractères.";
+        } else if (!preg_match('/^\d+$/', $couverts) || (int)$couverts < 1 || (int)$couverts > 50) {
+            $erreur = "Le nombre de couverts doit être un entier entre 1 et 50.";
+        } else if (!in_array($menu, $st,true)) {
+            $erreur = "Le menu sélectionné n'existe pas.";
+        }
+        if($erreur !== null){
+            $message = $erreur;
+            $type = 'erreur';
+        }else{
+            // Insertion de la réservation dans la base de données
+        }
+    } catch (Throwable $e) {
+        $message = "erreur : " . $e->getMessage();
+        $type = 'erreur';
+    }
+});
 Flight::start();
