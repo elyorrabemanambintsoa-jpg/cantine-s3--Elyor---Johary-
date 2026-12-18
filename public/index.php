@@ -38,13 +38,24 @@ Flight::route('POST /reserver', function () {
         $couverts = trim($couverts);
         $len = mb_strlen($client);
         $st = $db->query('SELECT code FROM menus')->fetchAll(PDO::FETCH_COLUMN);
+
+        $d1= DateTime::createFromFormat('Y-m-d', $date_debut);
+        $d2= DateTime::createFromFormat('Y-m-d', $date_fin);
+
         if ($len < 1 || $len > 40) {
             $erreur = "Le nom du client doit contenir entre 1 et 40 caractères.";
         } else if (!preg_match('/^\d+$/', $couverts) || (int)$couverts < 1 || (int)$couverts > 50) {
             $erreur = "Le nombre de couverts doit être un entier entre 1 et 50.";
         } else if (!in_array($menu, $st,true)) {
             $erreur = "Le menu sélectionné n'existe pas.";
+        } else if (!$d1 || $d1->format('Y-m-d') !== $date_debut || !$d2 || $d2->format('Y-m-d') !== $date_fin) {
+            $erreur = "Les dates ne sont pas valides";
+        } else if ($d1 > $d2) {
+            $erreur = "La date de fin ne doit pas être avant à la date de début.";
+        } else if($d1->diff($d2)->days > 5) {
+            $erreur = "La période de réservation ne peut pas dépasser 5 jours.";
         }
+        
         if($erreur !== null){
             $message = $erreur;
             $type = 'erreur';
